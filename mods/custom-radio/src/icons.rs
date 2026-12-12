@@ -424,7 +424,7 @@ pub fn render_custom_icon(size: u32) -> Vec<u8> {
             if head1 <= 0.0 || head2 <= 0.0 || stem1 <= 0.0 || stem2 <= 0.0 || beam <= 0.0 {
                 [1.0, 1.0, 1.0, 1.0]
             } else {
-                // Vice City neon sunset gradient (hot pink/magenta top -> warm orange/gold bottom).
+                // Sunset neon gradient (hot pink/magenta top -> warm orange/gold bottom).
                 let t = ((y + 0.84) / 1.68).clamp(0.0, 1.0);
                 let red = 0.98;
                 let grn = 0.18 + 0.48 * t;

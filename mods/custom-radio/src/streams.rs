@@ -300,7 +300,7 @@ mod tests {
     fn parse_icy_title_variants() {
         let m1 = b"StreamTitle='Kavinsky - Nightcall';StreamUrl='';\0\0";
         assert_eq!(parse_icy_stream_title(m1), Some(("Kavinsky".into(), "Nightcall".into())));
-        let m2 = b"StreamTitle='Vice City FM Live';";
-        assert_eq!(parse_icy_stream_title(m2), Some(("Live Radio".into(), "Vice City FM Live".into())));
+        let m2 = b"StreamTitle='Neon FM Live';";
+        assert_eq!(parse_icy_stream_title(m2), Some(("Live Radio".into(), "Neon FM Live".into())));
     }
 }

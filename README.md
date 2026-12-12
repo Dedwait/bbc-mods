@@ -86,7 +86,7 @@ shuffle = 1
 [station.my_folder]
 name = My MP3s
 type = folder
-path = C:\Users\YourName\Music\ViceCity
+path = C:\Users\YourName\Music\MyMusic
 shuffle = 1
 
 [station.lofi]
