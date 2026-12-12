@@ -1,4 +1,4 @@
-//! GTA 6 Paired Animation Framework & Mandy Sink Mission (`COM_KBOS_NEIGHB`) Scene Mod.
+//! the game Paired Animation Framework & Mandy Sink Mission (`COM_KBOS_NEIGHB`) Scene Mod.
 //!
 //! Opt-in via Mod Settings -> "Intimacy" tab (`intimacy.enabled` in `mods.ini`) or `BBC_MOD_INTIMACY=1`.
 //! Zero edits to `apps/larp`; every target RVA prologue is verified offline and checked at startup
@@ -518,7 +518,7 @@ fn tick_frame() {
         // 0) Fire any scheduled post-sink cigar-box modal (`ig7_crash1_10 + 6.0 s`).
         mandy_sink::poll_pending_modal();
 
-        // 1) Process any selection made on GTA 6's native Modal Choice Dialog (works on KB+M & Controller).
+        // 1) Process any selection made on the game's native Modal Choice Dialog (works on KB+M & Controller).
         if let Some((choice, from_mission)) = native_ui::take_choice() {
             match choice {
                 native_ui::KitchenChoice::Decline => {
@@ -569,12 +569,12 @@ fn tick_frame() {
             return;
         }
 
-        // While the native GTA 6 choice dialog is open, let the game's native modal UI own all input.
+        // While the native the game choice dialog is open, let the game's native modal UI own all input.
         if native_ui::is_modal_open() {
             return;
         }
 
-        // F7: Manually open the native GTA 6 Mandy Choice Dialog anytime near Mandy (or nearest partner)
+        // F7: Manually open the native the game Mandy Choice Dialog anytime near Mandy (or nearest partner)
         let shift_held = keys.held(VK_SHIFT as i32);
         if keys.pressed(VK_F7 as i32) {
             if let Some(player) = local_player_ped() {

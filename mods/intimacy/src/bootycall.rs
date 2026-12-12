@@ -1,7 +1,7 @@
 //! Mandy Bootycall Companion Spawner, Follower/Vehicle AI & Safehouse Hangout Controller
 //! (Milestones 3 & 4 of `notes/mandy-bootycall-plan.md`).
 //!
-//! 100% native GTA 6 integration — zero fake stand-ins, zero savegame mutation:
+//! 100% native the game integration — zero fake stand-ins, zero savegame mutation:
 //! - Consumes `phone::take_invite_accepted()` after Jason texts Mandy via native WhatUp!.
 //! - Streams `cs_mandy` (`0x9546_0BFD_B390_7738`) via 2-stage TLS-free `CModelRequest` + `strModelRequest`.
 //! - Spawns `cs_mandy` in her stock default outfit via `CPedFactory::CreatePedDirect` (`[params+8] = 0x22`).
@@ -14,7 +14,7 @@
 //!   of Jason's crib stairs (`[-2356.7, -5524.9, 3.0]`, falling back to the south yard `[-2343.5, -5542.8, 2.9]`
 //!   if Jason is already standing downstairs near the stairs) and immediately joins Jason's native
 //!   `PLAYER_GROUP` so she walks right up the stairs to him in ~5 seconds via navmesh.
-//! - Inside Jason's Key Lento Safehouse (or any Leonida safehouse zone), displays GTA 6's native
+//! - Inside Jason's Key Lento Safehouse (or any Leonida safehouse zone), displays the game's native
 //!   bottom-right `CUiPrompt` prompts (`"Spend Time With Mandy"` `[Y/E]` and `"Send Mandy Home"` `[X/G]`).
 //! - Launches the existing paired intimacy scene with `from_mandy_sink = false` (zero Pipework pause hooks),
 //!   restores stock outfits atomically via `undress.rs`, and cleans up cleanly on dismissal or any abort.
@@ -84,7 +84,7 @@ const DISMISS_MAX_MS: u64 = 25_000;
 /// Distance Mandy walks away during dismissal before clean `QueueDestroy` (meters).
 const DISMISS_DESPAWN_DIST_M: f32 = 38.0;
 
-/// Verified player safehouses from `GTA 6\data.rpf/2e55b32423e42a7f.zmt` (`map_interiors_attr`).
+/// Verified player safehouses from `the game\data.rpf/2e55b32423e42a7f.zmt` (`map_interiors_attr`).
 pub const PLAYER_SAFEHOUSE_ZONES: &[(&str, [f32; 3], f32)] = &[
     ("Jason's Key Lento Safehouse (Main)", [-2350.60, -5530.50, 7.90], 24.0),
     ("Jason's Key Lento Safehouse (East)", [-2325.00, -5529.00, 6.00], 14.0),
@@ -98,7 +98,7 @@ pub const PLAYER_SAFEHOUSE_ZONES: &[(&str, [f32; 3], f32)] = &[
     ("Motel Safehouse #8", [606.45, -1418.48, 3.48], 32.0),
 ];
 
-/// Verified native GTA 6 blip style, sprite & modifier hashes (`mod-burglary/src/burglary.rs` & `6d1cc0f2d54799bb.ztd`).
+/// Verified native the game blip style, sprite & modifier hashes (`mod-burglary/src/burglary.rs` & `6d1cc0f2d54799bb.ztd`).
 const BLIP_STYLE_OBJECTIVE: u32 = joaat_ci("BLIP_STYLE_OBJECTIVE");
 const BLIP_SPRITE_PARTNER: u32 = joaat_ci("blip_ambient_partner");
 const BLIP_MODIFIER_GPS_WAYPOINT: u32 = 0x17A6_64B2;
@@ -440,7 +440,7 @@ unsafe fn create_mandy_pickup_blip_locked(pos: Vec3) -> i32 {
 }
 
 /// Adds `mandy` to `player`'s permanent native `PLAYER_GROUP` (`CPedGroup` + `CPedGroupIntelligence` +
-/// `CTaskFollowLeaderInFormation`) so GTA 6 natively drives her on-foot navmesh following and vehicle boarding.
+/// `CTaskFollowLeaderInFormation`) so the game natively drives her on-foot navmesh following and vehicle boarding.
 unsafe fn join_player_group_locked(player: usize, mandy: usize, context: &str) -> Option<GroupId16> {
     let Some(group) = (unsafe { get_ped_group_index_locked(player) }) else {
         tracing::warn!("intimacy/bootycall: {context}: GET_PED_GROUP_INDEX(player={player:#x}) returned null");
@@ -580,7 +580,7 @@ unsafe fn reset_state_for_world_teardown_locked(st: &mut BootycallState, reason:
     tracing::info!("intimacy/bootycall: world teardown reset -> Idle ({reason})");
 }
 
-/// Runs safely on GTA 6's script thread right before `RVA_NATIVES_LOCK` is released.
+/// Runs safely on the game's script thread right before `RVA_NATIVES_LOCK` is released.
 /// Throttled to ~10 Hz (100 ms) unless an immediate command (`pending_*`) is queued.
 pub unsafe fn pump_script_thread_locked(now_ms: u64) {
     let Ok(mut st) = STATE.try_lock() else { return };
@@ -1068,7 +1068,7 @@ pub unsafe fn pump_script_thread_locked(now_ms: u64) {
                 crib_blip_id = 0;
             }
 
-            // Native companion following & vehicle boarding are driven entirely by GTA 6's `CPedGroupIntelligence`
+            // Native companion following & vehicle boarding are driven entirely by the game's `CPedGroupIntelligence`
             // (`CTaskFollowLeaderInFormation` + group vehicle events) — zero mod polling loop or warping!
 
             // Milestone 4: Show native bottom-right `CUiPrompt`s when inside a safehouse & close to Mandy

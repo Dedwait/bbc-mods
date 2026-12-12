@@ -1,4 +1,4 @@
-//! Custom Radio & Dual-Mode Spotify Coordinator (calibrated stock-level loudness + live GTA 6
+//! Custom Radio & Dual-Mode Spotify Coordinator (calibrated stock-level loudness + live the game
 //! Dynamic Mixer ducking for phone calls, NPC dialogue, cutscenes, and Audio Settings sliders).
 
 use std::collections::HashMap;
@@ -23,10 +23,10 @@ use crate::util::find_tool;
 use crate::ytdlp::{YtTrack, fetch_playlist, resolve_audio_stream_url};
 use crate::{game_bridge, icons, native_stations, spotify_smtc, streams, wheel};
 
-/// Reference loudness calibration matching GTA 6's built-in car radio.
+/// Reference loudness calibration matching the game's built-in car radio.
 /// Now that `game_bridge` reads ONLY live Dynamic Mixer ducking deltas (`+0x70`) rather than
 /// the static `-19 dB` XML category base, `1.00` for Spotify Desktop (already -14 LUFS normalized)
-/// and `0.72` for WASAPI YouTube/MP3 match stock GTA 6 car radio loudness right out of the box.
+/// and `0.72` for WASAPI YouTube/MP3 match the stock game car radio loudness right out of the box.
 const WASAPI_STOCK_RADIO_REF: f32 = 0.72;
 const SPOTIFY_STOCK_RADIO_REF: f32 = 1.00;
 const YT_URL_CACHE_TTL: Duration = Duration::from_secs(2 * 60 * 60);
@@ -139,7 +139,7 @@ pub fn tick() {
 }
 
 /// Computes the calibrated linear output gain for Custom Radio (WASAPI) or Spotify Desktop,
-/// matching stock GTA 6 car radio loudness + Pause Menu Audio sliders + live Dynamic Mixer ducking
+/// matching the stock game car radio loudness + Pause Menu Audio sliders + live Dynamic Mixer ducking
 /// (Lucia phone calls, NPC dialogue, cutscenes, weapon wheel, etc.).
 pub fn compute_calibrated_gain(
     volume_pct: u8,
@@ -154,13 +154,13 @@ pub fn compute_calibrated_gain(
     let user_curve = user_norm.powf(1.3);
     let ref_scale = if is_spotify { SPOTIFY_STOCK_RADIO_REF } else { WASAPI_STOCK_RADIO_REF };
 
-    // Live GTA 6 Pause Menu > Settings > Audio (Music/Radio × Master) slider.
+    // Live the game Pause Menu > Settings > Audio (Music/Radio × Master) slider.
     let game_slider = snap.game_radio_slider.clamp(0.0, 1.0);
 
-    // Live GTA 6 Dynamic Mixer ducking (Lucia phone calls, NPC dialogue, cutscenes, weapon wheel).
+    // Live the game Dynamic Mixer ducking (Lucia phone calls, NPC dialogue, cutscenes, weapon wheel).
     let mut dynamic_duck = if duck_enabled {
         let d = snap.game_dynamic_duck.clamp(0.0, 1.0);
-        // When on foot in Headphones mode, GTA 6's vehicle radio category may be muted because no car
+        // When on foot in Headphones mode, the game's vehicle radio category may be muted because no car
         // radio is active; don't let that silence Headphones playback unless a cutscene is playing.
         if !snap.in_vehicle && on_foot_mode && !snap.in_cutscene && d < 0.05 {
             1.0
@@ -353,7 +353,7 @@ fn coordinator_thread(rt: Arc<Runtime>) {
     loop {
         std::thread::sleep(Duration::from_millis(40));
 
-        // Poll GTA 6's live Audio Settings slider & Dynamic Mixer ducking (~25 Hz, fast & safe via RPM).
+        // Poll the game's live Audio Settings slider & Dynamic Mixer ducking (~25 Hz, fast & safe via RPM).
         game_bridge::poll_audio_ducking();
 
         // 1) Drain queued commands.
@@ -665,7 +665,7 @@ fn coordinator_thread(rt: Arc<Runtime>) {
             }
         }
 
-        // 6) Apply real-time stock-calibrated volume + live GTA 6 phone-call/dialogue/cutscene ducking!
+        // 6) Apply real-time stock-calibrated volume + live the game phone-call/dialogue/cutscene ducking!
         if active_idx != 0 {
             let user_paused = USER_PAUSED.load(Ordering::Acquire);
             let on_foot_ok = PLAY_ON_FOOT.load(Ordering::Relaxed);
@@ -1229,7 +1229,7 @@ fn input_thread() {
         prev_kb = kb;
 
         // Controller controls while Radio Wheel is open OR while holding D-Pad Left (Radio Wheel button):
-        //   RT          -> Next Track  (NOTE: LB/RB are GTA 6's native station-cycle buttons, never hijacked!)
+        //   RT          -> Next Track  (NOTE: LB/RB are the game's native station-cycle buttons, never hijacked!)
         //   LT          -> Previous Track
         //   R3 (Click)  -> Cycle Volume (20% / 40% / 70% / 100%)
         //   X (Square)  -> Play / Pause
@@ -1368,7 +1368,7 @@ fn register_mod_settings() {
         GROUP,
         "custom_radio.station",
         "Active Station",
-        "Choose Stock GTA Radio, Spotify, or any Custom Radio station from custom-radios\\.",
+        "Choose the stock radio, Spotify, or any Custom Radio station from custom-radios\\.",
         station_values,
         get_station,
         set_station,
@@ -1502,7 +1502,7 @@ mod tests {
             game_dynamic_duck: 1.0,
         };
         let g_drive = compute_calibrated_gain(70, false, &driving, true, false);
-        // 0.70^1.3 * 0.72 ≈ 0.453 (clear, punchy stock GTA 6 car radio loudness).
+        // 0.70^1.3 * 0.72 ≈ 0.453 (clear, punchy the stock game car radio loudness).
         assert!((0.40..=0.52).contains(&g_drive), "g_drive={g_drive}");
 
         let g_spotify = compute_calibrated_gain(70, true, &driving, true, false);

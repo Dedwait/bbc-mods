@@ -11,7 +11,7 @@
 //!    hard 50ms `SMTO_ABORTIFHUNG` timeout ONLY on that process's window, and sends Play/Pause/Skip via
 //!    `PostMessageW(WM_APPCOMMAND)` (Spotify Desktop) or state-aware hardware media keys (Web Player)!
 //! 3. **Volume & Live Ducking — WASAPI `IAudioSessionManager2` -> `ISimpleAudioVolume`:**
-//!    Smoothly matches GTA 6 car radio loudness, Pause Menu sliders, car-exit auto-pause, and Lucia
+//!    Smoothly matches the game car radio loudness, Pause Menu sliders, car-exit auto-pause, and Lucia
 //!    phone-call / cutscene ducking without touching `NPSMSvc`.
 
 use std::cell::OnceCell;

@@ -3,8 +3,8 @@
 ### VISF — VI Sex Framework (WIP) v0.1.2 (`bbc_mods.dll` + 2 Animation Packs)
 - **Standalone repository:** **[github.com/fxceless/VISF](https://github.com/fxceless/VISF)**
 - **Fixed keyboard/mouse & custom `controls.ini` activation on Mandy's native safehouse prompts (*Spend Time With Mandy* / *Send Mandy Home*):**
-  - Replaced hardcoded `E` / `G` and raw XInput polling with native reading of each registered `CUiPrompt`'s own `CStandardPromptMode` (`[prompt + 0xC40]`, pressed bit `+0x10` bit 0 & progress `+0x14`) updated directly by GTA 6's `CControl`.
-  - Pressing whatever keycap or button GTA 6 displays on screen (e.g. `F` / `E`, `B` / `MOUSE3`, custom `controls.ini`, default keyboard, Xbox `Y`/`X`, or PlayStation DualSense) now triggers natively, with a release-armed latch so exiting a car never accidentally fires the prompt.
+  - Replaced hardcoded `E` / `G` and raw XInput polling with native reading of each registered `CUiPrompt`'s own `CStandardPromptMode` (`[prompt + 0xC40]`, pressed bit `+0x10` bit 0 & progress `+0x14`) updated directly by the game's `CControl`.
+  - Pressing whatever keycap or button the game displays on screen (e.g. `F` / `E`, `B` / `MOUSE3`, custom `controls.ini`, default keyboard, Xbox `Y`/`X`, or PlayStation DualSense) now triggers natively, with a release-armed latch so exiting a car never accidentally fires the prompt.
 - **Live-verified Mandy skin-tone-matched vagina (`0x1EE1_EFB2`):** Confirmed in live runtime logs (`fem_gen=true(item=0x1ee1efb2)`, nipples + areolas attached, zero drops, clean outfit restore on exit).
 - **⚠️ Multi-Mod Compatibility Warning (WIP):** VISF is still a Work In Progress — **having other mods enabled alongside VISF may potentially cause bugs or conflicts**. More partners, scenes, animations, and options will be added in future updates.
 

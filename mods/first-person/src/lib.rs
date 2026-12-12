@@ -8,7 +8,7 @@
 //! checked first, placed before the executable runs):
 //! * call site `0x140c6cb20` (camManager::Update -> PropagateFrame 0x140f51cb0): while the gameplay
 //!   director's camera is on screen and first person is on, the frame goes to the player's head
-//!   (`skel_head` via the game's GetEntityBoneWorldPos 0x140aaa700) unless the game's own
+//!   (`skel_head` vithe game's GetEntityBoneWorldPos 0x140aaa700) unless the game's own
 //!   first-person camera is already there; the same position goes to the frames the aim code reads
 //!   (gameplay director +0x180, active camera +0x20).
 //! * detour `0x140c6c630` (camManager::Update entry): puts those two frames back first.

@@ -1,11 +1,11 @@
-//! 100% Native GTA 6 Smartphone Integration for Mandy Bootycall (`app_contacts` + `app_text_messenger`).
+//! 100% Native the game Smartphone Integration for Mandy Bootycall (`app_contacts` + `app_text_messenger`).
 //!
 //! Zero savegame mutation, zero GC script heap mutation, zero fake UI fallbacks:
 //! - Gates Mandy's phone availability strictly at the runtime UI layer on:
 //!   1. `uiUnlockEvaluatorMission::Evaluate(0, 0xC851_3199)` (`com_kbos_neighb` / Pipework completed)
 //!   2. Local player is Jason (`is_jason_ped`)
 //!   3. Free-roam only (`!is_on_mission()`, `[CProgressionMgr + 0x78] == 0`)
-//! - Registers real Rockstar `rage::parStructure` + `CParDataModelNode` roots once on GTA 6's UI thread
+//! - Registers real Rockstar `rage::parStructure` + `CParDataModelNode` roots once on the game's UI thread
 //!   (`IntimacyMandyContact`, `IntimacyMandyConv`, `IntimacyMandyMsg0..3`, `IntimacyMandyBody0..3`,
 //!   `IntimacyMandyResp0`) via `parStructure::RegisterStatic` (`0x140C884B0`), `CreateParDataModelNode`
 //!   (`0x1414E7310`), `CParDataModelNode::Bind` (`0x141B18240`), and `UIDataModelMgr::RegisterRoot` (`0x141B18260`).
@@ -15,7 +15,7 @@
 //!   conversation indices 100% intact.
 //! - Intercepts `UIScriptEventMgr::PushEvent` (`0x141B96760`) on channel `CELLPHONE` strictly for Mandy's
 //!   unique `_objectId` (`0x4D41_4E44`) and native selectable WhatUp! `Response` bubble `_uId` (`0x4D41_5231`),
-//!   playing GTA 6's authentic `Text_Alert` chime (`Phone_SoundSet_Default`) via `PlaySoundFrontend` (`0x1443DD870`).
+//!   playing the game's authentic `Text_Alert` chime (`Phone_SoundSet_Default`) via `PlaySoundFrontend` (`0x1443DD870`).
 
 use std::cell::{Cell, UnsafeCell};
 use std::ffi::CStr;
@@ -38,7 +38,7 @@ pub static ORIG_UI_OBJ_TEMPLATE_FULL_REFRESH: AtomicUsize = AtomicUsize::new(0);
 pub static ORIG_UI_DATAMODEL_PATH_CANONICALIZE: AtomicUsize = AtomicUsize::new(0);
 pub static ORIG_UI_SCRIPT_EVENT_PUSH: AtomicUsize = AtomicUsize::new(0);
 
-// --- Stock GTA 6 hashes verified directly from `data.rpf` (`7586dd004de05e68.rpf` & `american.rpf`) ---
+// --- Stock the game hashes verified directly from `data.rpf` (`7586dd004de05e68.rpf` & `american.rpf`) ---
 /// Stock localized string `"Mandy"` in `american.rpf`.
 pub const HASH_LABEL_MANDY: u32 = 0x2CF6_1041;
 
@@ -122,7 +122,7 @@ const HASH_FIELD_BODIES: [u32; 4] = [
 ];
 const HASH_FIELD_RESP0: u32 = 0x0D3A_0CD6; // CS_JOAAT("_resp0")
 
-// Unique `_objectId` / `_uId` identifiers (never collide with stock GTA 6 hashes)
+// Unique `_objectId` / `_uId` identifiers (never collide with the stock game hashes)
 pub const MANDY_OBJ_ID: u32 = 0x4D41_4E44; // "MAND"
 pub const MANDY_RESP_INVITE_UID: u32 = 0x4D41_5231; // "MAR1"
 const MANDY_MSG_UID_BASE: u32 = 0x4D41_4D30; // "MAM0"
@@ -271,7 +271,7 @@ pub fn take_invite_accepted() -> bool {
 }
 
 /// Called after a safehouse hangout scene with Mandy finishes cleanly: drops a follow-up WhatUp!
-/// text with GTA 6's native `Text_Alert` chime and resets the chat so Jason can text her again anytime.
+/// text with the game's native `Text_Alert` chime and resets the chat so Jason can text her again anytime.
 pub fn on_hangout_completed() {
     if !enabled() || !crate::is_enabled() {
         return;
@@ -1233,7 +1233,7 @@ unsafe fn bind_and_register_node(
     true
 }
 
-/// Registers our native Mandy DataModel roots once on GTA 6's UI thread.
+/// Registers our native Mandy DataModel roots once on the game's UI thread.
 fn ensure_registered_ui_thread() -> bool {
     if REGISTERED.load(Ordering::Acquire) {
         return true;

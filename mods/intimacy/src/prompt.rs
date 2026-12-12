@@ -1,11 +1,11 @@
-//! Native GTA 6 bottom-right `CUiPrompt` interaction button prompts for Mandy's crib hangout
+//! Native the game bottom-right `CUiPrompt` interaction button prompts for Mandy's crib hangout
 //! (`"Spend Time With Mandy"` on `INPUT_CONTEXT_Y` and `"Send Mandy Home"` on `INPUT_CONTEXT_X`).
 //!
-//! Uses GTA 6's exact native `CPromptSystem` (`0x09E2_5800`) + `CUiPrompt` (`0xD00` bytes allocated via
+//! Uses the game's exact native `CPromptSystem` (`0x09E2_5800`) + `CUiPrompt` (`0xD00` bytes allocated via
 //! `rage::operator new` `0x04F9_7130`), zero external overlays and zero `scrThread` dependency.
 //! Input activation is read directly from each prompt's own `CStandardPromptMode` (`[prompt + 0xC40]`),
-//! updated every frame by GTA 6's `CPromptSystem` (`0x14042D460` -> `0x14042D5D0` -> `0x14042D670`) from
-//! live `CControl` state — so whatever keycap or controller button GTA 6 displays (custom `controls.ini`
+//! updated every frame by the game's `CPromptSystem` (`0x14042D460` -> `0x14042D5D0` -> `0x14042D670`) from
+//! live `CControl` state — so whatever keycap or controller button the game displays (custom `controls.ini`
 //! `F`/`E`/`B`/`MOUSE3`, default keyboard, Xbox, or PlayStation DualSense) works natively.
 //! Disjoint unique IDs (`0xBEBE_5201..0xBEBE_5202`) avoid any collision with vanilla prompts or `mod-burglary`.
 
@@ -377,7 +377,7 @@ fn poll_slot_triggered(slot: &mut PromptSlot, label: &str) -> bool {
     triggered
 }
 
-/// Polls GTA 6's native `CStandardPromptMode` input state for both registered crib prompts.
+/// Polls the game's native `CStandardPromptMode` input state for both registered crib prompts.
 /// Returns `(primary_triggered, secondary_triggered)` on a clean rising edge after release.
 pub fn poll_triggered() -> (bool, bool) {
     if !READY.load(Ordering::Acquire) {
@@ -404,7 +404,7 @@ pub fn reset_trigger_latches() {
     }
 }
 
-/// Updates GTA 6's native bottom-right `CUiPrompt` slots (must be called on the script thread under `RVA_NATIVES_LOCK`):
+/// Updates the game's native bottom-right `CUiPrompt` slots (must be called on the script thread under `RVA_NATIVES_LOCK`):
 /// - `primary`: `[Y / E]` ("Spend Time With Mandy")
 /// - `secondary`: `[X / G]` ("Send Mandy Home")
 pub fn set_prompts(primary: Option<&str>, secondary: Option<&str>) {

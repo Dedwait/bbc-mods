@@ -19,7 +19,7 @@
       "version": "0.2.2",
       "tag": "AUDIO",
       "always_on": false,
-      "description": "Adds native Spotify, YouTube, and Local Music stations straight into GTA 6's Radio Wheel with custom icons, live song info, stock-matched car volume, and automatic ducking during phone calls and cutscenes. Works with Free Spotify (open.spotify.com or Desktop), YouTube playlists/videos, and local MP3/WAV/FLAC/M4A folders. Hold D-pad Left on the Radio Wheel: LT/RT Skip, R3 Volume, X Pause.",
+      "description": "Adds native Spotify, YouTube, and Local Music stations straight into the game's Radio Wheel with custom icons, live song info, stock-matched car volume, and automatic ducking during phone calls and cutscenes. Works with Free Spotify (open.spotify.com or Desktop), YouTube playlists/videos, and local MP3/WAV/FLAC/M4A folders. Hold D-pad Left on the Radio Wheel: LT/RT Skip, R3 Volume, X Pause.",
       "switches": [
         {
           "key": "custom_radio.on",
@@ -60,7 +60,7 @@
       "version": "0.2.1",
       "tag": "GAMEPLAY",
       "always_on": false,
-      "description": "Play it the old-school way. Guns work everywhere, steal any car (including neighborhood and locked cars) using vanilla GTA 6 break-in/minigame mechanics with full police alerts, nobody is protected by the story, your choices don't cost reputation, and you can reset bad Lucia/general reputation & relationship back to positive/max live in Pause Menu > Mod Settings > Classic Mode.",
+      "description": "Play it the old-school way. Guns work everywhere, steal any car (including neighborhood and locked cars) using the game's vanilla break-in/minigame mechanics with full police alerts, nobody is protected by the story, your choices don't cost reputation, and you can reset bad Lucia/general reputation & relationship back to positive/max live in Pause Menu > Mod Settings > Classic Mode.",
       "switches": [
         {
           "key": "classic_mode.free_combat",
@@ -71,7 +71,7 @@
         {
           "key": "classic_mode.steal_any_car",
           "label": "Steal any car",
-          "help": "Steal any vehicle using vanilla GTA 6 break-in/minigame mechanics, including neighborhood and locked cars (also active with Free combat).",
+          "help": "Steal any vehicle using the game's vanilla break-in/minigame mechanics, including neighborhood and locked cars (also active with Free combat).",
           "needs": null
         },
         {
@@ -122,7 +122,7 @@
       "version": "0.1.2",
       "tag": "WIP",
       "always_on": false,
-      "description": "WORK IN PROGRESS (WIP) — Native paired-animation & intimacy framework for GTA 6 (standalone repo: github.com/fxceless/VISF). Currently features Mandy (Pipework sink mission branch + native Contacts & WhatUp! Bootycall with car pickup or crib walk-up, native CPedGroup companion AI, and 19 paired positions across 2 included .panim packs, with breast/booty physics, facial expressions, native voice audio, and orbit/POV camera). More partners, scenes, and options will be added in future updates. WARNING: Having other mods enabled alongside VISF may potentially cause bugs or conflicts — if you hit issues, try disabling other mods while using VISF. MANDY BODY SETUP: VISF automatically equips Mandy's skin-tone-matched vagina and nipples at runtime; click Apply Mandy Areola Patch below to add her matching rosy-tan chest areolas.",
+      "description": "WORK IN PROGRESS (WIP) — Native paired-animation & intimacy framework for the game (standalone repo: github.com/fxceless/VISF). Currently features Mandy (Pipework sink mission branch + native Contacts & WhatUp! Bootycall with car pickup or crib walk-up, native CPedGroup companion AI, and 19 paired positions across 2 included .panim packs, with breast/booty physics, facial expressions, native voice audio, and orbit/POV camera). More partners, scenes, and options will be added in future updates. WARNING: Having other mods enabled alongside VISF may potentially cause bugs or conflicts — if you hit issues, try disabling other mods while using VISF. MANDY BODY SETUP: VISF automatically equips Mandy's skin-tone-matched vagina and nipples at runtime; click Apply Mandy Areola Patch below to add her matching rosy-tan chest areolas.",
       "switches": [
         {
           "key": "intimacy.enabled",
